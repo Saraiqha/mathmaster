@@ -7,6 +7,7 @@ use App\Models\PracticeAnswer;
 use App\Models\PracticeSession;
 use App\Models\Topic;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 
 class MistakeReviewController extends Controller
@@ -82,7 +83,7 @@ class MistakeReviewController extends Controller
         });
 
         // Kumpul ikut question_id supaya student nampak setiap soalan salah sekali (rekod salah terkini + kiraan kali salah)
-        $mistakes = $filteredByUnlockedLevel
+            $groupedMistakes = $filteredByUnlockedLevel
             ->groupBy('question_id')
             ->map(function ($group) {
                 $latest = $group->first();
@@ -90,6 +91,22 @@ class MistakeReviewController extends Controller
                 return $latest;
             })
             ->values();
+
+        $perPage = 10;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $groupedMistakes->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
+        $mistakes = new LengthAwarePaginator(
+            $currentItems,
+            $groupedMistakes->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
+
 
         return view('mistakes.index', compact(
             'topics',

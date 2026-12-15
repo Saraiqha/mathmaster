@@ -499,106 +499,24 @@
     </div>
 </div>
 
-{{-- 5. Quick Check --}}
-<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-    <h4 class="text-sm font-bold text-teal-700 mb-5">
-        <span class="lang-en">⚡ Quick Check</span>
-        <span class="lang-bm hidden">⚡ Semakan Pantas</span>
-    </h4>
-    <div class="space-y-6">
+<script>
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (!el) return;
 
-        {{-- Q1 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">1. For f(x) = 3x² − 6x + 2, which statement about the graph is correct?</span>
-                <span class="lang-bm hidden">1. Bagi f(x) = 3x² − 6x + 2, pernyataan manakah tentang grafnya yang betul?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '∩ shape, axis to the left of y-axis', 'bm' => 'Bentuk ∩, paksi di kiri paksi-y'],
-                    'B' => ['en' => '∪ shape, axis to the right of y-axis', 'bm' => 'Bentuk ∪, paksi di kanan paksi-y'],
-                    'C' => ['en' => '∪ shape, axis to the left of y-axis', 'bm' => 'Bentuk ∪, paksi di kiri paksi-y'],
-                    'D' => ['en' => '∩ shape, axis to the right of y-axis', 'bm' => 'Bentuk ∩, paksi di kanan paksi-y'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc1" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc1', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc1" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc1" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: a = 3 &gt; 0 → ∪ shape. b = −6 &lt; 0 → axis is RIGHT of y-axis.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: a = 3 &gt; 0 → bentuk ∪. b = −6 &lt; 0 → paksi di KANAN paksi-y.</p>
-            </div>
-        </div>
+        const isHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden');
 
-        {{-- Q2 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">2. What is the y-intercept of f(x) = 4x² + 3x − 7?</span>
-                <span class="lang-bm hidden">2. Apakah pintasan-y bagi f(x) = 4x² + 3x − 7?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '4', 'bm' => '4'],
-                    'B' => ['en' => '3', 'bm' => '3'],
-                    'C' => ['en' => '0', 'bm' => '0'],
-                    'D' => ['en' => '−7', 'bm' => '−7'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc2" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc2', 'D')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc2" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc2" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: y-intercept = f(0) = c. What is the constant term c in f(x) = 4x² + 3x − 7?</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: pintasan-y = f(0) = c. Apakah sebutan pemalar c dalam f(x) = 4x² + 3x − 7?</p>
-            </div>
-        </div>
-
-        {{-- Q3 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">3. Solve x² − 7x + 12 = 0 by factorisation.</span>
-                <span class="lang-bm hidden">3. Selesaikan x² − 7x + 12 = 0 dengan pemfaktoran.</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => 'x = 3 and x = 4', 'bm' => 'x = 3 dan x = 4'],
-                    'B' => ['en' => 'x = −3 and x = −4', 'bm' => 'x = −3 dan x = −4'],
-                    'C' => ['en' => 'x = 6 and x = 2', 'bm' => 'x = 6 dan x = 2'],
-                    'D' => ['en' => 'x = 12 and x = 1', 'bm' => 'x = 12 dan x = 1'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc3" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc3', 'A')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc3" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc3" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Find p × q = 12 and p + q = −7. Try p = −3 and q = −4. Then (x − 3)(x − 4) = 0.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Cari p × q = 12 dan p + q = −7. Cuba p = −3 dan q = −4. Maka (x − 3)(x − 4) = 0.</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+        if (btn) {
+            const enSpan = btn.querySelector('.lang-en');
+            const bmSpan = btn.querySelector('.lang-bm');
+            if (enSpan) {
+                enSpan.textContent = isHidden ? 'Hide Solution ▲' : 'Show Solution ▼';
+            }
+            if (bmSpan) {
+                bmSpan.textContent = isHidden ? 'Sembunyikan Penyelesaian ▲' : 'Tunjukkan Penyelesaian ▼';
+            }
+        }
+    }
+</script>

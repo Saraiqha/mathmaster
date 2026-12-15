@@ -495,106 +495,24 @@
     </div>
 </div>
 
-{{-- 5. Quick Check --}}
-<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-    <h4 class="text-sm font-bold text-teal-700 mb-5">
-        <span class="lang-en">⚡ Quick Check</span>
-        <span class="lang-bm hidden">⚡ Semakan Pantas</span>
-    </h4>
-    <div class="space-y-6">
+<script>
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (!el) return;
 
-        {{-- Q1 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">1. A graph has 5 edges. What is the sum of all vertex degrees?</span>
-                <span class="lang-bm hidden">1. Sebuah graf mempunyai 5 tepi. Berapakah jumlah semua darjah bucu?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '5', 'bm' => '5'],
-                    'B' => ['en' => '8', 'bm' => '8'],
-                    'C' => ['en' => '10', 'bm' => '10'],
-                    'D' => ['en' => '12', 'bm' => '12'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc1" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc1', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc1" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc1" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Sum of degrees = 2 × number of edges = 2 × 5 = ?</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Jumlah darjah = 2 × bilangan tepi = 2 × 5 = ?</p>
-            </div>
-        </div>
+        const isHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden');
 
-        {{-- Q2 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">2. Which of the following is a simple graph?</span>
-                <span class="lang-bm hidden">2. Yang manakah antara berikut ialah graf ringkas?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => 'A graph with a loop at vertex A', 'bm' => 'Graf dengan gelung pada bucu A'],
-                    'B' => ['en' => 'A graph with two edges between vertex P and Q', 'bm' => 'Graf dengan dua tepi antara bucu P dan Q'],
-                    'C' => ['en' => 'A graph where every pair of vertices has exactly one edge', 'bm' => 'Graf di mana setiap pasangan bucu mempunyai tepat satu tepi'],
-                    'D' => ['en' => 'A graph with a directed edge from A to B', 'bm' => 'Graf dengan tepi terarah dari A ke B'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc2" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc2', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc2" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc2" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Simple graph = NO loops AND NO multiple edges. A directed graph can still be simple.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Graf ringkas = TIADA gelung DAN TIADA tepi berganda. Graf terarah masih boleh ringkas.</p>
-            </div>
-        </div>
-
-        {{-- Q3 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">3. A tree has 8 vertices. How many edges does it have?</span>
-                <span class="lang-bm hidden">3. Sebuah pokok mempunyai 8 bucu. Berapa banyak tepi yang ada?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '6', 'bm' => '6'],
-                    'B' => ['en' => '7', 'bm' => '7'],
-                    'C' => ['en' => '8', 'bm' => '8'],
-                    'D' => ['en' => '9', 'bm' => '9'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc3" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc3', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc3" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc3" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Tree formula: Edges = Vertices − 1 = 8 − 1 = ?</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Rumus pokok: Tepi = Bucu − 1 = 8 − 1 = ?</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+        if (btn) {
+            const enSpan = btn.querySelector('.lang-en');
+            const bmSpan = btn.querySelector('.lang-bm');
+            if (enSpan) {
+                enSpan.textContent = isHidden ? 'Hide Solution ▲' : 'Show Solution ▼';
+            }
+            if (bmSpan) {
+                bmSpan.textContent = isHidden ? 'Sembunyikan Penyelesaian ▲' : 'Tunjukkan Penyelesaian ▼';
+            }
+        }
+    }
+</script>

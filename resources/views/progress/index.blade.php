@@ -10,45 +10,38 @@
                 <span class="lang-bm hidden">Kemajuan Saya</span>
             </h2>
         </div>
-
-        <a href="{{ route('mistakes.index') }}"
-            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100 rounded-xl hover:bg-rose-100 transition">
-            <span>❌</span>
-            <span class="lang-en">Review Missed Questions</span>
-            <span class="lang-bm hidden">Semak Soalan Salah</span>
-        </a>
     </x-slot>
 
-    <div class="p-6 max-w-5xl mx-auto">
+    <div class="p-6 max-w-5xl mx-auto min-w-0">
 
-        {{-- Summary --}}
-        <div class="grid grid-cols-3 gap-4 mb-6">
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 text-center">
-                <p class="text-xs text-slate-400 mb-1">
+        {{-- Summary Bento Cards --}}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="rounded-3xl bg-[#e0f2fe]/85 border border-sky-200/80 p-5 text-center shadow-sm transition hover:-translate-y-0.5">
+                <p class="text-xs font-semibold text-sky-900/75 mb-1">
                     <span class="lang-en">Sessions Completed</span>
                     <span class="lang-bm hidden">Sesi Selesai</span>
                 </p>
-                <p class="text-2xl font-bold text-slate-800">{{ $totalSessions }}</p>
+                <p class="text-2xl font-extrabold text-slate-800">{{ $totalSessions }}</p>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 text-center">
-                <p class="text-xs text-slate-400 mb-1">
+            <div class="rounded-3xl bg-[#dcfce7]/85 border border-emerald-200/80 p-5 text-center shadow-sm transition hover:-translate-y-0.5">
+                <p class="text-xs font-semibold text-emerald-900/75 mb-1">
                     <span class="lang-en">Average Score</span>
                     <span class="lang-bm hidden">Skor Purata</span>
                 </p>
-                <p class="text-2xl font-bold text-teal-600">{{ $averageScore }}%</p>
+                <p class="text-2xl font-extrabold text-teal-700">{{ $averageScore }}%</p>
             </div>
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 text-center">
-                <p class="text-xs text-slate-400 mb-1">
+            <div class="rounded-3xl bg-[#fef3c7]/85 border border-amber-200/80 p-5 text-center shadow-sm transition hover:-translate-y-0.5">
+                <p class="text-xs font-semibold text-amber-900/75 mb-1">
                     <span class="lang-en">Best Score</span>
                     <span class="lang-bm hidden">Skor Terbaik</span>
                 </p>
-                <p class="text-2xl font-bold text-amber-600">{{ $bestScore }}%</p>
+                <p class="text-2xl font-extrabold text-amber-700">{{ $bestScore }}%</p>
             </div>
         </div>
 
         {{-- Score chart --}}
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
-            <h4 class="text-sm font-bold text-slate-700 mb-4">
+        <div class="bento-pop rounded-3xl p-6 mb-6 min-w-0 transition hover:-translate-y-0.5">
+            <h4 class="text-sm font-extrabold text-slate-800 mb-4">
                 <span class="lang-en">📈 Score Over Time (last 20 sessions)</span>
                 <span class="lang-bm hidden">📈 Skor Mengikut Masa (20 sesi terakhir)</span>
             </h4>
@@ -64,25 +57,25 @@
             @endif
         </div>
 
-        {{-- Topic x level --}}
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-6">
-            <h4 class="text-sm font-bold text-slate-700 mb-4">
+        {{-- Topic x level (Scrollable inside card) --}}
+        <div class="bento-pop rounded-3xl p-6 mb-6 min-w-0 transition hover:-translate-y-0.5">
+            <h4 class="text-sm font-extrabold text-slate-800 mb-4">
                 <span class="lang-en">🎯 Progress by Topic and Level</span>
                 <span class="lang-bm hidden">🎯 Kemajuan Mengikut Topik dan Tahap</span>
             </h4>
-            <div class="space-y-4">
+            <div class="space-y-4 max-h-[26rem] overflow-y-auto pr-1">
                 @foreach($topics as $topic)
-                <div class="p-4 bg-slate-50 rounded-xl">
+                <div class="p-4 bg-slate-50/95 border border-slate-200/70 rounded-2xl shadow-2xs">
                     <p class="text-sm font-bold text-slate-800 mb-3">
                         <span class="lang-en">{{ $topic->name }}</span>
-                        <span class="lang-bm hidden">{{ $topic->name_bm }}</span>
+                        <span class="lang-bm hidden">{{ $topic->name_bm ?? $topic->name }}</span>
                     </p>
-                    <div class="grid grid-cols-3 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         @foreach(['easy' => ['Easy', 'Mudah', 'teal'], 'medium' => ['Medium', 'Sederhana', 'amber'], 'hard' => ['Hard', 'Sukar', 'rose']] as $level => $info)
                         @php $cell = $matrix[$topic->id][$level]; @endphp
-                        <div class="p-3 rounded-xl border text-center
-                            {{ $cell['unlocked'] ? 'bg-white border-'.$info[2].'-100' : 'bg-slate-100 border-slate-200' }}">
-                            <p class="text-xs font-bold {{ $cell['unlocked'] ? 'text-'.$info[2].'-600' : 'text-slate-400' }}">
+                        <div class="p-3.5 rounded-2xl border text-center shadow-2xs
+                            {{ $cell['unlocked'] ? 'bg-white border-'.$info[2].'-200/80' : 'bg-slate-100/90 border-slate-200' }}">
+                            <p class="text-xs font-extrabold {{ $cell['unlocked'] ? 'text-'.$info[2].'-600' : 'text-slate-400' }}">
                                 <span class="lang-en">{{ $info[0] }}</span>
                                 <span class="lang-bm hidden">{{ $info[1] }}</span>
                             </p>
@@ -94,7 +87,7 @@
                                     <span class="lang-bm hidden">Belum dicuba</span>
                                 </p>
                             @else
-                                <p class="text-lg font-bold text-slate-800 mt-1">{{ $cell['best'] }}%</p>
+                                <p class="text-lg font-extrabold text-slate-800 mt-1">{{ $cell['best'] }}%</p>
                                 <p class="text-xs text-slate-400">
                                     <span class="lang-en">best · {{ $cell['attempts'] }} tries</span>
                                     <span class="lang-bm hidden">terbaik · {{ $cell['attempts'] }} cubaan</span>
@@ -108,35 +101,46 @@
             </div>
         </div>
 
-        {{-- History --}}
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
-            <h4 class="text-sm font-bold text-slate-700 mb-4">
+        {{-- History (Scrollable inside card) --}}
+        <div class="bento-pop rounded-3xl p-6 min-w-0 transition hover:-translate-y-0.5">
+            <h4 class="text-sm font-extrabold text-slate-800 mb-4">
                 <span class="lang-en">🕘 Recent Sessions</span>
                 <span class="lang-bm hidden">🕘 Sesi Terkini</span>
             </h4>
             @if($history->count())
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto max-h-72 overflow-y-auto pr-1">
                 <table class="w-full text-xs">
-                    <thead>
+                    <thead class="sticky top-0 bg-white z-10">
                         <tr class="text-left text-slate-400 border-b border-slate-100">
-                            <th class="py-2 pr-3"><span class="lang-en">Date</span><span class="lang-bm hidden">Tarikh</span></th>
-                            <th class="py-2 pr-3"><span class="lang-en">Topic</span><span class="lang-bm hidden">Topik</span></th>
-                            <th class="py-2 pr-3"><span class="lang-en">Level</span><span class="lang-bm hidden">Tahap</span></th>
-                            <th class="py-2 pr-3"><span class="lang-en">Correct</span><span class="lang-bm hidden">Betul</span></th>
-                            <th class="py-2"><span class="lang-en">Score</span><span class="lang-bm hidden">Skor</span></th>
+                            <th class="py-2.5 pr-3"><span class="lang-en">Date</span><span class="lang-bm hidden">Tarikh</span></th>
+                            <th class="py-2.5 pr-3"><span class="lang-en">Topic</span><span class="lang-bm hidden">Topik</span></th>
+                            <th class="py-2.5 pr-3"><span class="lang-en">Level</span><span class="lang-bm hidden">Tahap</span></th>
+                            <th class="py-2.5 pr-3"><span class="lang-en">Correct</span><span class="lang-bm hidden">Betul</span></th>
+                            <th class="py-2.5"><span class="lang-en">Score</span><span class="lang-bm hidden">Skor</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($history as $s)
-                        <tr class="border-b border-slate-50">
-                            <td class="py-2 pr-3 text-slate-500">{{ $s->created_at->format('d M Y') }}</td>
-                            <td class="py-2 pr-3 text-slate-700">
+                        @php
+                            $diffMap = [
+                                'easy' => ['Easy', 'Mudah'],
+                                'medium' => ['Medium', 'Sederhana'],
+                                'hard' => ['Hard', 'Sukar'],
+                            ];
+                            $dLabel = $diffMap[$s->difficulty] ?? [ucfirst($s->difficulty), ucfirst($s->difficulty)];
+                        @endphp
+                        <tr class="border-b border-slate-50 hover:bg-amber-50/40 transition">
+                            <td class="py-2.5 pr-3 text-slate-500 whitespace-nowrap">{{ $s->created_at->format('d M Y') }}</td>
+                            <td class="py-2.5 pr-3 font-semibold text-slate-700">
                                 <span class="lang-en">{{ $s->topic->name }}</span>
-                                <span class="lang-bm hidden">{{ $s->topic->name_bm }}</span>
+                                <span class="lang-bm hidden">{{ $s->topic->name_bm ?? $s->topic->name }}</span>
                             </td>
-                            <td class="py-2 pr-3 capitalize text-slate-600">{{ $s->difficulty }}</td>
-                            <td class="py-2 pr-3 text-slate-600">{{ $s->correct_answers }}/{{ $s->total_questions }}</td>
-                            <td class="py-2 font-bold {{ $s->score >= 80 ? 'text-teal-600' : ($s->score >= 60 ? 'text-amber-600' : 'text-rose-600') }}">
+                            <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">
+                                <span class="lang-en">{{ $dLabel[0] }}</span>
+                                <span class="lang-bm hidden">{{ $dLabel[1] }}</span>
+                            </td>
+                            <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">{{ $s->correct_answers }}/{{ $s->total_questions }}</td>
+                            <td class="py-2.5 font-extrabold whitespace-nowrap {{ $s->score >= 80 ? 'text-teal-600' : ($s->score >= 60 ? 'text-amber-600' : 'text-rose-600') }}">
                                 {{ round($s->score) }}%
                             </td>
                         </tr>

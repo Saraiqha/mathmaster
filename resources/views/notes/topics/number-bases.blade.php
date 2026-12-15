@@ -600,100 +600,24 @@
     </div>
 </div>
 
-{{-- 5. Quick Check --}}
-<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-    <h4 class="text-sm font-bold text-teal-700 mb-5">
-        <span class="lang-en">⚡ Quick Check</span>
-        <span class="lang-bm hidden">⚡ Semakan Pantas</span>
-    </h4>
-    <div class="space-y-6">
+<script>
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (!el) return;
 
-        {{-- Q1 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">1. Convert 253₆ to base 10.</span>
-                <span class="lang-bm hidden">1. Tukar 253₆ kepada asas 10.</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach(['A' => ['en' => '95', 'bm' => '95'],
-                          'B' => ['en' => '100', 'bm' => '100'],
-                          'C' => ['en' => '105', 'bm' => '105'],
-                          'D' => ['en' => '110', 'bm' => '110']] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc1" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc1', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc1" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc1" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: (2×6²) + (5×6¹) + (3×6⁰) = (2×36) + (5×6) + (3×1) = 72+30+3.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: (2×6²) + (5×6¹) + (3×6⁰) = (2×36) + (5×6) + (3×1) = 72+30+3.</p>
-            </div>
-        </div>
+        const isHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden');
 
-        {{-- Q2 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">2. Convert 110111₂ directly to base 8.</span>
-                <span class="lang-bm hidden">2. Tukar 110111₂ secara terus kepada asas 8.</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach(['A' => ['en' => '57₈', 'bm' => '57₈'],
-                          'B' => ['en' => '67₈', 'bm' => '67₈'],
-                          'C' => ['en' => '76₈', 'bm' => '76₈'],
-                          'D' => ['en' => '75₈', 'bm' => '75₈']] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc2" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc2', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc2" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc2" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Group in 3s from right: 110|111. 110=6, 111=7. So 67₈.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Kumpulkan dalam 3 dari kanan: 110|111. 110=6, 111=7. Jadi 67₈.</p>
-            </div>
-        </div>
-
-        {{-- Q3 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">3. What is 110₂ + 111₂?</span>
-                <span class="lang-bm hidden">3. Apakah 110₂ + 111₂?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach(['A' => ['en' => '1100₂', 'bm' => '1100₂'],
-                          'B' => ['en' => '1101₂', 'bm' => '1101₂'],
-                          'C' => ['en' => '1110₂', 'bm' => '1110₂'],
-                          'D' => ['en' => '1010₂', 'bm' => '1010₂']] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc3" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc3', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc3" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc3" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: 6+7=13 in decimal. 13 in binary = 1101₂.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: 6+7=13 dalam perpuluhan. 13 dalam binari = 1101₂.</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+        if (btn) {
+            const enSpan = btn.querySelector('.lang-en');
+            const bmSpan = btn.querySelector('.lang-bm');
+            if (enSpan) {
+                enSpan.textContent = isHidden ? 'Hide Solution ▲' : 'Show Solution ▼';
+            }
+            if (bmSpan) {
+                bmSpan.textContent = isHidden ? 'Sembunyikan Penyelesaian ▲' : 'Tunjukkan Penyelesaian ▼';
+            }
+        }
+    }
+</script>

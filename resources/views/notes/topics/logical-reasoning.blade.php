@@ -597,106 +597,24 @@
     </div>
 </div>
 
-{{-- 5. Quick Check --}}
-<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-    <h4 class="text-sm font-bold text-teal-700 mb-5">
-        <span class="lang-en">⚡ Quick Check</span>
-        <span class="lang-bm hidden">⚡ Semakan Pantas</span>
-    </h4>
-    <div class="space-y-6">
+<script>
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (!el) return;
 
-        {{-- Q1 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">1. p: 5 is odd (True), q: 5 is prime (True). What is p AND q?</span>
-                <span class="lang-bm hidden">1. p: 5 ialah ganjil (Benar), q: 5 ialah perdana (Benar). Apakah p DAN q?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => 'False', 'bm' => 'Palsu'],
-                    'B' => ['en' => 'True', 'bm' => 'Benar'],
-                    'C' => ['en' => 'Cannot be determined', 'bm' => 'Tidak dapat ditentukan'],
-                    'D' => ['en' => 'Sometimes true', 'bm' => 'Kadangkala benar'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc1" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc1', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc1" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc1" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: p AND q is True only when BOTH are True. Both p and q are True here.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: p DAN q Benar hanya apabila KEDUA-DUA Benar. Kedua-dua p dan q Benar di sini.</p>
-            </div>
-        </div>
+        const isHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden');
 
-        {{-- Q2 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">2. What is the contrapositive of "If x is a multiple of 4, then x is even"?</span>
-                <span class="lang-bm hidden">2. Apakah kontrapositif bagi "Jika x ialah gandaan 4, maka x adalah genap"?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => 'If x is even, then x is a multiple of 4', 'bm' => 'Jika x adalah genap, maka x ialah gandaan 4'],
-                    'B' => ['en' => 'If x is not a multiple of 4, then x is not even', 'bm' => 'Jika x bukan gandaan 4, maka x tidak genap'],
-                    'C' => ['en' => 'If x is not even, then x is not a multiple of 4', 'bm' => 'Jika x tidak genap, maka x bukan gandaan 4'],
-                    'D' => ['en' => 'If x is a multiple of 4, then x is not even', 'bm' => 'Jika x ialah gandaan 4, maka x tidak genap'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc2" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc2', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc2" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc2" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: Contrapositive = ~q→~p. Swap AND negate. ~q: not even. ~p: not multiple of 4.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Kontrapositif = ~q→~p. Tukar DAN nafikan. ~q: tidak genap. ~p: bukan gandaan 4.</p>
-            </div>
-        </div>
-
-        {{-- Q3 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">3. Premise 1: If p, then q. Premise 2: Not q is true. What is the conclusion?</span>
-                <span class="lang-bm hidden">3. Premis 1: Jika p, maka q. Premis 2: Bukan q adalah benar. Apakah kesimpulannya?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => 'q is true', 'bm' => 'q adalah benar'],
-                    'B' => ['en' => 'p is true', 'bm' => 'p adalah benar'],
-                    'C' => ['en' => 'Not p is true', 'bm' => 'Bukan p adalah benar'],
-                    'D' => ['en' => 'Not q is false', 'bm' => 'Bukan q adalah palsu'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc3" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc3', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc3" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc3" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: This is Form 3 (Modus Tollens). If p→q and not q, then not p.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Ini adalah Bentuk 3 (Modus Tolens). Jika p→q dan bukan q, maka bukan p.</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+        if (btn) {
+            const enSpan = btn.querySelector('.lang-en');
+            const bmSpan = btn.querySelector('.lang-bm');
+            if (enSpan) {
+                enSpan.textContent = isHidden ? 'Hide Solution ▲' : 'Show Solution ▼';
+            }
+            if (bmSpan) {
+                bmSpan.textContent = isHidden ? 'Sembunyikan Penyelesaian ▲' : 'Tunjukkan Penyelesaian ▼';
+            }
+        }
+    }
+</script>

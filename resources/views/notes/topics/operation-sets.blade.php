@@ -423,106 +423,24 @@
     </div>
 </div>
 
-{{-- 5. Quick Check --}}
-<div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
-    <h4 class="text-sm font-bold text-teal-700 mb-5">
-        <span class="lang-en">⚡ Quick Check</span>
-        <span class="lang-bm hidden">⚡ Semakan Pantas</span>
-    </h4>
-    <div class="space-y-6">
+<script>
+    function toggleSolution(id) {
+        const el = document.getElementById(id);
+        const btn = document.getElementById('btn-' + id);
+        if (!el) return;
 
-        {{-- Q1 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">1. P = {2,4,6,8} and Q = {4,6,9}. What is P ∩ Q?</span>
-                <span class="lang-bm hidden">1. P = {2,4,6,8} dan Q = {4,6,9}. Apakah P ∩ Q?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '{2,4,6,8,9}', 'bm' => '{2,4,6,8,9}'],
-                    'B' => ['en' => '{4,6}', 'bm' => '{4,6}'],
-                    'C' => ['en' => '{2,8,9}', 'bm' => '{2,8,9}'],
-                    'D' => ['en' => '{}', 'bm' => '{}'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc1" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc1', 'B')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc1" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc1" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: P ∩ Q = elements in BOTH sets. Which elements appear in both P and Q?</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: P ∩ Q = elemen dalam KEDUA-DUA set. Elemen mana yang muncul dalam kedua-dua P dan Q?</p>
-            </div>
-        </div>
+        const isHidden = el.classList.contains('hidden');
+        el.classList.toggle('hidden');
 
-        {{-- Q2 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">2. n(P) = 8, n(Q) = 6, n(P ∩ Q) = 3. What is n(P ∪ Q)?</span>
-                <span class="lang-bm hidden">2. n(P) = 8, n(Q) = 6, n(P ∩ Q) = 3. Apakah n(P ∪ Q)?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '17', 'bm' => '17'],
-                    'B' => ['en' => '14', 'bm' => '14'],
-                    'C' => ['en' => '11', 'bm' => '11'],
-                    'D' => ['en' => '5', 'bm' => '5'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc2" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc2', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc2" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc2" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: n(P ∪ Q) = n(P) + n(Q) − n(P ∩ Q) = 8 + 6 − 3 = ?</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: n(P ∪ Q) = n(P) + n(Q) − n(P ∩ Q) = 8 + 6 − 3 = ?</p>
-            </div>
-        </div>
-
-        {{-- Q3 --}}
-        <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-sm font-semibold text-slate-800 mb-3">
-                <span class="lang-en">3. ξ = {1,2,3,4,5,6,7,8}, A = {1,2,3,4}, B = {3,4,5,6}. What is (A ∪ B)'?</span>
-                <span class="lang-bm hidden">3. ξ = {1,2,3,4,5,6,7,8}, A = {1,2,3,4}, B = {3,4,5,6}. Apakah (A ∪ B)'?</span>
-            </p>
-            <div class="space-y-2 mb-3">
-                @foreach([
-                    'A' => ['en' => '{1,2,3,4,5,6}', 'bm' => '{1,2,3,4,5,6}'],
-                    'B' => ['en' => '{3,4}', 'bm' => '{3,4}'],
-                    'C' => ['en' => '{7,8}', 'bm' => '{7,8}'],
-                    'D' => ['en' => '{1,2,5,6,7,8}', 'bm' => '{1,2,5,6,7,8}'],
-                ] as $key => $opts)
-                <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="qc3" value="{{ $key }}" class="accent-teal-600">
-                    <span class="text-sm text-slate-700">{{ $key }}. <span class="lang-en">{{ $opts['en'] }}</span><span class="lang-bm hidden">{{ $opts['bm'] }}</span></span>
-                </label>
-                @endforeach
-            </div>
-            <button onclick="checkAnswer('qc3', 'C')"
-                class="text-xs font-semibold bg-teal-500 text-white px-4 py-1.5 rounded-lg hover:bg-teal-600 transition">
-                <span class="lang-en">Check Answer</span>
-                <span class="lang-bm hidden">Semak Jawapan</span>
-            </button>
-            <p id="feedback-qc3" class="hidden text-xs mt-2"></p>
-            <div id="hint-qc3" class="hidden mt-2 p-2 bg-amber-50 border border-amber-100 rounded-lg">
-                <p class="text-xs text-amber-700 lang-en">💡 Hint: First find A ∪ B = {1,2,3,4,5,6}. Then (A ∪ B)' = elements in ξ NOT in {1,2,3,4,5,6}.</p>
-                <p class="text-xs text-amber-700 lang-bm hidden">💡 Petunjuk: Cari dahulu A ∪ B = {1,2,3,4,5,6}. Kemudian (A ∪ B)' = elemen dalam ξ yang TIDAK dalam {1,2,3,4,5,6}.</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+        if (btn) {
+            const enSpan = btn.querySelector('.lang-en');
+            const bmSpan = btn.querySelector('.lang-bm');
+            if (enSpan) {
+                enSpan.textContent = isHidden ? 'Hide Solution ▲' : 'Show Solution ▼';
+            }
+            if (bmSpan) {
+                bmSpan.textContent = isHidden ? 'Sembunyikan Penyelesaian ▲' : 'Tunjukkan Penyelesaian ▼';
+            }
+        }
+    }
+</script>

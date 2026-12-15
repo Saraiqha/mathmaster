@@ -151,11 +151,12 @@
                         <span class="lang-en">Your score is below 60%. We recommend reviewing the Quick Revision for <strong>{{ $session->topic->name }}</strong> before trying again.</span>
                         <span class="lang-bm hidden">Skor anda di bawah 60%. Kami mengesyorkan anda menyemak Ulang Kaji Pantas untuk <strong>{{ $session->topic->name_bm }}</strong> sebelum cuba lagi.</span>
                     </p>
-                    <a href="{{ route('topics.revision', $session->topic->id) }}"
-                        class="text-xs font-semibold text-teal-600 hover:underline">
-                        <span class="lang-en">Go to Quick Revision →</span>
-                        <span class="lang-bm hidden">Pergi ke Ulang Kaji Pantas →</span>
+                   <a href="{{ route('topics.notes', $topic->id) }}"
+                    class="inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:text-teal-800 transition">
+                        <span class="lang-en">Go to Notes →</span>
+                        <span class="lang-bm hidden">Pergi ke Nota →</span>
                     </a>
+
                 </div>
             </div>
         </div>
