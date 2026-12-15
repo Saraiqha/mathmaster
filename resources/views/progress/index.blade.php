@@ -10,6 +10,13 @@
                 <span class="lang-bm hidden">Kemajuan Saya</span>
             </h2>
         </div>
+
+        <a href="{{ route('mistakes.index') }}"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100 rounded-xl hover:bg-rose-100 transition">
+            <span>❌</span>
+            <span class="lang-en">Review Missed Questions</span>
+            <span class="lang-bm hidden">Semak Soalan Salah</span>
+        </a>
     </x-slot>
 
     <div class="p-6 max-w-5xl mx-auto">

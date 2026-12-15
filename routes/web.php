@@ -22,6 +22,10 @@ Route::get('/achievements', [\App\Http\Controllers\AchievementController::class,
 
 Route::get('/progress', [\App\Http\Controllers\ProgressController::class, 'index'])->name('progress.index');
 
+Route::get('/mistakes', [\App\Http\Controllers\MistakeReviewController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('mistakes.index');
+
 Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');

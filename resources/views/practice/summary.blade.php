@@ -180,5 +180,12 @@
             </a>
         </div>
 
+        <a href="{{ route('mistakes.index') }}"
+            class="mt-3 w-full inline-flex items-center justify-center gap-2 py-3 text-sm font-semibold bg-rose-50 text-rose-600 border border-rose-100 rounded-xl hover:bg-rose-100 transition">
+            <span>❌</span>
+            <span class="lang-en">Review Missed Questions</span>
+            <span class="lang-bm hidden">Semak Soalan Salah</span>
+        </a>
+
     </div>
 </x-app-layout>
