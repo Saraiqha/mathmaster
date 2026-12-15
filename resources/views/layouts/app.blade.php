@@ -134,6 +134,15 @@
                     <span class="lang-bm hidden">Topik</span>
                 </a>
 
+                <a href="{{ route('challenge.create') }}"
+                class="sidebar-link {{ request()->routeIs('challenge.*') ? 'active' : '' }}">
+                    <span class="icon">⚡</span>
+                    <span>
+                        <span class="lang-en">Custom Challenge</span>
+                        <span class="lang-bm hidden">Cabaran Tersuai</span>
+                    </span>
+                </a>
+
                  <a href="{{ route('progress.index') }}"
                     class="sidebar-link {{ request()->routeIs('progress.*') ? 'active' : '' }}">
                     <span class="icon">📈</span>

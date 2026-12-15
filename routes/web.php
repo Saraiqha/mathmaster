@@ -25,6 +25,15 @@ Route::get('/progress', [\App\Http\Controllers\ProgressController::class, 'index
 Route::get('/mistakes', [\App\Http\Controllers\MistakeReviewController::class, 'index'])
     ->middleware(['auth'])
     ->name('mistakes.index');
+    
+Route::get('/challenge', [\App\Http\Controllers\CustomPracticeController::class, 'create'])
+    ->middleware(['auth'])
+    ->name('challenge.create');
+
+Route::post('/challenge/start', [\App\Http\Controllers\CustomPracticeController::class, 'start'])
+    ->middleware(['auth'])
+    ->name('challenge.start');
+
 
 Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])

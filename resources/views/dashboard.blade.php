@@ -22,6 +22,7 @@
                         <span class="lang-bm hidden">Teruskan! Anda melakukan dengan baik dalam perjalanan Matematik Tingkatan 4 anda.</span>
                     </p>
                 </div>
+                
                 <div class="hidden md:block text-5xl">🎯</div>
             </div>
         </div>
