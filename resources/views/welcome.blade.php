@@ -185,10 +185,33 @@
                         </span>
                     </div>
 
-                    <p class="text-sm font-bold text-slate-800">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-200/70">
+                            <span class="lang-en">Linear Equations</span>
+                            <span class="lang-bm hidden">Persamaan Linear</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-slate-400">
+                            <span class="lang-en">Tap an option to check</span>
+                            <span class="lang-bm hidden">Tekan pilihan untuk semak</span>
+                        </span>
+                    </div>
+
+                    <p class="text-sm sm:text-base font-bold text-slate-800">
                         <span class="lang-en">What is the value of x if 2x + 4 = 12?</span>
                         <span class="lang-bm hidden">Apakah nilai x jika 2x + 4 = 12?</span>
                     </p>
+                </div>
+
+                <div id="quick-challenge-feedback" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold border flex items-center justify-between gap-3">
+                    <div>
+                        <span class="lang-en feedback-en"></span>
+                        <span class="lang-bm hidden feedback-bm"></span>
+                    </div>
+                    <button type="button" id="quick-challenge-reset"
+                        class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white/90 hover:bg-white border border-current/20 shrink-0 cursor-pointer transition">
+                        <span class="lang-en">Try again</span>
+                        <span class="lang-bm hidden">Cuba lagi</span>
+                    </button>
                 </div>
 
                 <div id="quick-challenge-options" data-correct="B" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-bold text-slate-800">
@@ -337,12 +360,24 @@
 
             const challengeGrid = document.getElementById('quick-challenge-options');
             const feedbackBox = document.getElementById('quick-challenge-feedback');
+            const resetBtn = document.getElementById('quick-challenge-reset');
 
             if (challengeGrid && feedbackBox) {
                 const correctAns = challengeGrid.dataset.correct;
                 const optButtons = challengeGrid.querySelectorAll('.challenge-opt-btn');
                 const feedbackEn = feedbackBox.querySelector('.feedback-en');
                 const feedbackBm = feedbackBox.querySelector('.feedback-bm');
+
+                function resetChallenge() {
+                    optButtons.forEach((b) => {
+                        b.classList.remove(
+                            'bg-teal-50', 'border-teal-400', 'text-teal-900',
+                            'bg-rose-50', 'border-rose-400', 'text-rose-900'
+                        );
+                        b.classList.add('bg-[#fffdf7]', 'border-amber-200/80', 'text-slate-800');
+                    });
+                    feedbackBox.classList.add('hidden');
+                }
 
                 optButtons.forEach((btn) => {
                     btn.addEventListener('click', () => {
@@ -364,7 +399,11 @@
                             }
                         });
 
-                        feedbackBox.classList.remove('hidden', 'bg-teal-50', 'border-teal-200', 'text-teal-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+                        feedbackBox.classList.remove(
+                            'hidden',
+                            'bg-teal-50', 'border-teal-200', 'text-teal-800',
+                            'bg-rose-50', 'border-rose-200', 'text-rose-800'
+                        );
 
                         if (isCorrect) {
                             feedbackBox.classList.add('bg-teal-50', 'border-teal-200', 'text-teal-800');
@@ -377,6 +416,10 @@
                         }
                     });
                 });
+
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', resetChallenge);
+                }
             }
 
         })();
