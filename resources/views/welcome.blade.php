@@ -40,7 +40,7 @@
         }
     </style>
 </head>
-<body class="relative min-h-screen lg:h-screen lg:overflow-hidden bg-gradient-to-br from-amber-50/85 via-[#fffdf7] to-teal-50/65 text-slate-800 antialiased overflow-x-hidden flex flex-col">
+<body class="relative min-h-screen bg-gradient-to-br from-amber-50/85 via-[#fffdf7] to-teal-50/65 text-slate-800 antialiased overflow-x-hidden">
 
     {{-- Animated Math Symbols & Numbers Background Layer --}}
     <div class="pointer-events-none fixed inset-0 overflow-hidden select-none z-0" aria-hidden="true">
@@ -60,229 +60,233 @@
         <span style="--rot: 14deg; animation-delay: -2.7s;" class="math-float-a absolute bottom-6 right-[6%] text-4xl font-black text-sky-500/25">÷</span>
     </div>
 
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex-1 flex flex-col justify-between gap-3.5">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-        {{-- Top Bar --}}
-        <header class="flex items-center justify-between gap-3 shrink-0">
-            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 shrink-0 min-w-0 group">
-                <img src="{{ asset('images/logo-Mathmaster.jpeg') }}" alt="MathMaster — Learn • Practice • Excel"
-                    class="h-11 sm:h-12 w-auto rounded-2xl border border-amber-200/90 shadow-sm object-contain bg-[#faf4e6] transition group-hover:scale-[1.02]">
-
-                <div class="flex flex-wrap items-center gap-2 leading-tight">
-                {{-- Kotak 1: Maths Made Simple --}}
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100/80 border border-amber-300/85 shadow-2xs">
-                    <span class="h-2 w-2 rounded-full bg-teal-600"></span>
-                    <span class="text-[11px] font-extrabold tracking-wide text-amber-950">
-                        <span class="lang-en">Maths Made Simple</span>
-                        <span class="lang-bm hidden">Matematik Lebih Mudah</span>
-                    </span>
-                </div>
-
-                {{-- Kotak 2: Track Progress & Review Mistakes --}}
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-teal-50 to-sky-50/90 border border-teal-200/90 shadow-2xs">
-                    <span class="text-[11px] font-bold text-teal-800">✦</span>
-                    <span class="text-[11px] font-bold text-slate-700">
-                        <span class="lang-en">Track progress &amp; review mistakes</span>
-                        <span class="lang-bm hidden">Pantau progres &amp; semak kesilapan</span>
-                    </span>
-                </div>
+        {{-- Top Navigation Bar --}}
+        <header class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50/90 text-purple-800 border border-purple-200/80">
+                <span class="lang-en">Drill &amp; Practice</span>
+                <span class="lang-bm hidden">Latih Tubi &amp; Praktis</span>
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50/90 text-sky-800 border border-sky-200/80">
+                <span class="lang-en">Topic-based</span>
+                <span class="lang-bm hidden">Mengikut Topik</span>
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50/90 text-amber-800 border border-amber-200/80">
+                <span class="lang-en">Instant Feedback</span>
+                <span class="lang-bm hidden">Maklum Balas Segera</span>
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50/90 text-teal-800 border border-teal-200/80">
+                <span class="lang-en">Track Progress</span>
+                <span class="lang-bm hidden">Jejak Kemajuan</span>
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50/90 text-rose-800 border border-rose-200/80">
+                <span class="lang-en">Review Mistakes</span>
+                <span class="lang-bm hidden">Semak Kesilapan</span>
+            </span>
             </div>
 
-            </a>
-            
-            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            @if (Route::has('login'))
-                @auth
-                    <a href="{{ url('/dashboard') }}"
-                        class="px-4 py-2 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
-                        <span class="lang-en">Dashboard</span>
-                        <span class="lang-bm hidden">Papan Pemuka</span>
-                    </a>
-                @else
-                    <a href="{{ route('login') }}"
-                        class="px-4 py-2 rounded-full text-xs font-bold bg-white hover:bg-amber-50 text-slate-800 border border-amber-200/90 shadow-sm transition">
-                        <span class="lang-en">Log In</span>
-                        <span class="lang-bm hidden">Log Masuk</span>
-                    </a>
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}"
-                            class="px-4 py-2 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
-                            <span class="lang-en">Get Started</span>
-                            <span class="lang-bm hidden">Mula Sekarang</span>
-                        </a>
-                    @endif
-                @endauth
-            @endif
 
-            <div class="inline-flex items-center rounded-full bg-white/95 p-1 border border-amber-200/90 shadow-2xs shrink-0" role="group" aria-label="Language Toggle">
-                <button type="button" data-lang-btn="en"
-                    class="lang-toggle-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer bg-teal-600 text-white">
-                    EN
-                </button>
-                <button type="button" data-lang-btn="bm"
-                    class="lang-toggle-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900">
-                    BM
-                </button>
+            <div class="flex items-center gap-2 shrink-0">
+                @if (Route::has('login'))
+                    @auth
+                        <a href="{{ url('/dashboard') }}"
+                            class="px-4 py-2 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
+                            <span class="lang-en">Dashboard</span>
+                            <span class="lang-bm hidden">Papan Pemuka</span>
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}"
+                            class="px-4 py-2 rounded-full text-xs font-bold bg-white hover:bg-amber-50 text-slate-800 border border-amber-200/90 shadow-sm transition">
+                            <span class="lang-en">Log In</span>
+                            <span class="lang-bm hidden">Log Masuk</span>
+                        </a>
+                        @if (Route::has('register'))
+                            <a href="{{ route('register') }}"
+                                class="px-4 py-2 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
+                                <span class="lang-en">Get Started</span>
+                                <span class="lang-bm hidden">Mula Sekarang</span>
+                            </a>
+                        @endif
+                    @endauth
+                @endif
+
+                <div class="inline-flex items-center rounded-full bg-white/95 p-1 border border-amber-200/90 shadow-2xs shrink-0" role="group" aria-label="Language Toggle">
+                    <button type="button" data-lang-btn="en"
+                        class="lang-toggle-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer bg-teal-600 text-white">
+                        EN
+                    </button>
+                    <button type="button" data-lang-btn="bm"
+                        class="lang-toggle-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                        BM
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        {{-- Top Row: Hero Box (lg:col-span-7) + Clean Boxed Logo Without White Frame (lg:col-span-5) --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {{-- Make Maths Fun Box (with Mascot Inside) --}}
+            <section class="lg:col-span-7 bg-white/95 rounded-3xl p-6 sm:p-7 border border-amber-200/90 shadow-sm flex items-center">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
+                    <div class="space-y-3 text-center sm:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900">
+                            <span class="lang-en">Form 4 Mathematics</span>
+                            <span class="lang-bm hidden">Matematik Tingkatan 4</span>
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                            <span class="lang-en">Master Mathematics, One Question at a Time!</span>
+                            <span class="lang-bm hidden">Kuasai Matematik, Satu Soalan pada Satu Masa!</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            <span class="lang-en">Learn concepts, practice questions and improve your mathematics skills at your own pace</span>
+                            <span class="lang-bm hidden">Pelajari konsep, buat latihan soalan dan tingkatkan kemahiran matematik anda mengikut kemampuan anda sendiri</span>
+                        </p>
+                        <div class="pt-1">
+                            <a href="{{ Route::has('register') ? route('register') : route('login') }}"
+                                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
+                                <span class="lang-en">Start Learning</span>
+                                <span class="lang-bm hidden">Mula Belajar</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0">
+                        <img src="{{ asset('images/mathy.png') }}" alt="MathMaster Mascot"
+                            class="h-32 sm:h-36 w-auto object-contain">
+                    </div>
+                </div>
+            </section>
+
+            {{-- Boxed Logo Without White Frame --}}
+            <div class="lg:col-span-5">
+                <div class="h-full min-h-[210px] rounded-3xl bg-[#faf4e6] border border-amber-200/90 shadow-sm overflow-hidden flex items-center justify-center">
+                    <img src="{{ asset('images/logo-Mathmaster.jpeg') }}" alt="MathMaster — Learn • Practice • Excel"
+                        class="w-full h-full object-contain">
+                </div>
             </div>
         </div>
 
-        </header>
-
-        {{-- Main Bento Grid (Fits Single Screen on Desktop) --}}
-        <main class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch flex-1 min-h-0">
-
-            {{-- Left Column: Hero + Quick Challenge --}}
-            <div class="lg:col-span-7 flex flex-col justify-between gap-3.5">
-                {{-- Hero Card --}}
-                <div class="bg-gradient-to-br from-amber-50/90 via-white to-teal-50/50 rounded-3xl p-5 sm:p-6 border border-amber-200/90 shadow-sm">
-                    <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100/90 text-amber-900 border border-amber-200/80 mb-2.5">
-                        <span class="lang-en">Form 4 Mathematics</span>
-                        <span class="lang-bm hidden">Matematik Tingkatan 4</span>
-                    </div>
-
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-snug mb-2">
-                        <span class="lang-en">Make Maths Fun. Learn at Your Own Pace!</span>
-                        <span class="lang-bm hidden">Jadikan Matematik Menyeronokkan. Belajar Ikut Rentak Anda!</span>
-                    </h1>
-
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                        <span class="lang-en">Practice, improve your skills and celebrate every achievement.</span>
-                        <span class="lang-bm hidden">Berlatih, tingkatkan kemahiran dan raikan setiap pencapaian.</span>
-                    </p>
-
-                    @if (Route::has('login'))
-                        <a href="{{ Auth::check() ? url('/dashboard') : route('login') }}"
-                            class="inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-2xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition">
-                            <span>
-                                <span class="lang-en">{{ Auth::check() ? 'Go to Dashboard' : 'Start Learning' }}</span>
-                                <span class="lang-bm hidden">{{ Auth::check() ? 'Ke Papan Pemuka' : 'Mula Belajar' }}</span>
-                            </span>
-                            <span>→</span>
-                        </a>
-                    @endif
-                </div>
-
-                {{-- Ready for a Maths Challenge? --}}
-                <div class="bg-gradient-to-b from-purple-50/65 via-white to-white rounded-3xl p-4 sm:p-5 border border-purple-200/80 shadow-sm flex-1 flex flex-col justify-center">
-                    <div class="flex items-baseline justify-between gap-2 mb-2">
-                        <h2 class="text-sm sm:text-base font-extrabold text-indigo-950">
+        {{-- Bottom Bento Grid (Aligned Heights) --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {{-- Quick Challenge Card (lg:col-span-7) --}}
+            <section class="lg:col-span-7 h-full bg-white/95 rounded-3xl p-6 border border-purple-200/80 shadow-sm flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
                             <span class="lang-en">Ready for a Maths Challenge?</span>
                             <span class="lang-bm hidden">Sedia untuk Cabaran Matematik?</span>
                         </h2>
-                        <span class="text-[11px] text-slate-500 hidden sm:inline">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-50 text-purple-800 border border-purple-200/80 shrink-0">
                             <span class="lang-en">Quick question</span>
                             <span class="lang-bm hidden">Soalan pantas</span>
                         </span>
                     </div>
 
-                    <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5">
+                    <p class="text-sm font-bold text-slate-800">
                         <span class="lang-en">What is the value of x if 2x + 4 = 12?</span>
                         <span class="lang-bm hidden">Apakah nilai x jika 2x + 4 = 12?</span>
                     </p>
-
-                    <div id="quick-challenge-options" class="grid grid-cols-2 gap-2">
-                        <button type="button" data-correct="false"
-                            class="challenge-opt text-left px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fffdf7] hover:bg-amber-50 text-slate-700 border border-slate-200/90 transition cursor-pointer">
-                            A. 2
-                        </button>
-                        <button type="button" data-correct="true"
-                            class="challenge-opt text-left px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fffdf7] hover:bg-amber-50 text-slate-700 border border-slate-200/90 transition cursor-pointer">
-                            B. 4
-                        </button>
-                        <button type="button" data-correct="false"
-                            class="challenge-opt text-left px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fffdf7] hover:bg-amber-50 text-slate-700 border border-slate-200/90 transition cursor-pointer">
-                            C. 6
-                        </button>
-                        <button type="button" data-correct="false"
-                            class="challenge-opt text-left px-3.5 py-2 rounded-xl text-xs font-bold bg-[#fffdf7] hover:bg-amber-50 text-slate-700 border border-slate-200/90 transition cursor-pointer">
-                            D. 8
-                        </button>
-                    </div>
-
-                    <p id="challenge-feedback" class="hidden mt-2 text-xs font-bold"></p>
-                </div>
-            </div>
-
-            {{-- Right Column: Mascot Card + What Can You Do + Topics --}}
-            <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
-                {{-- Mascot Showcase (Clean Image Only) --}}
-                <div class="md:col-span-5 flex items-center justify-center">
-                    <img src="{{ asset('images/mathy.png') }}" alt="MathMaster Mascot"
-                        class="math-float-a w-52 sm:w-60 md:w-64 max-h-64 object-contain drop-shadow-sm select-none">
                 </div>
 
-                {{-- What Can You Do? --}}
-                <div class="bg-white/95 rounded-2xl p-3.5 border border-amber-200/80 shadow-sm">
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                        <span class="lang-en">What Can You Do?</span>
-                        <span class="lang-bm hidden">Apa Yang Boleh Anda Lakukan?</span>
-                    </p>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="rounded-xl py-2.5 px-2 bg-sky-50/80 border border-sky-200/80">
-                            <span class="block text-base">📖</span>
-                            <span class="block text-xs font-extrabold text-sky-900 mt-0.5">
+                <div id="quick-challenge-options" data-correct="B" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-bold text-slate-800">
+                    <button type="button" data-option="A"
+                        class="challenge-opt-btn text-left px-4 py-3 rounded-2xl bg-[#fffdf7] hover:bg-amber-50 border border-amber-200/80 transition cursor-pointer">
+                        A. 2
+                    </button>
+                    <button type="button" data-option="B"
+                        class="challenge-opt-btn text-left px-4 py-3 rounded-2xl bg-[#fffdf7] hover:bg-amber-50 border border-amber-200/80 transition cursor-pointer">
+                        B. 4
+                    </button>
+                    <button type="button" data-option="C"
+                        class="challenge-opt-btn text-left px-4 py-3 rounded-2xl bg-[#fffdf7] hover:bg-amber-50 border border-amber-200/80 transition cursor-pointer">
+                        C. 6
+                    </button>
+                    <button type="button" data-option="D"
+                        class="challenge-opt-btn text-left px-4 py-3 rounded-2xl bg-[#fffdf7] hover:bg-amber-50 border border-amber-200/80 transition cursor-pointer">
+                        D. 8
+                    </button>
+                </div>
+
+                <div id="quick-challenge-feedback" class="hidden rounded-2xl px-4 py-3 text-xs font-semibold border">
+                    <span class="lang-en feedback-en"></span>
+                    <span class="lang-bm hidden feedback-bm"></span>
+                </div>
+            </section>
+
+            {{-- Right Column: What Can You Do & Explore Form 4 Mathematics --}}
+            <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+                <section class="bg-white/95 rounded-3xl p-5 border border-amber-200/90 shadow-sm space-y-3">
+                    <h2 class="text-[11px] font-extrabold tracking-wider uppercase text-slate-500">
+                        <span class="lang-en">WHAT CAN YOU DO?</span>
+                        <span class="lang-bm hidden">APA YANG BOLEH ANDA LAKUKAN?</span>
+                    </h2>
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="rounded-2xl bg-sky-50/80 border border-sky-200/70 py-3 px-2">
+                            <div class="text-base mb-1">📖</div>
+                            <div class="text-xs font-extrabold text-sky-900">
                                 <span class="lang-en">Learn</span>
                                 <span class="lang-bm hidden">Belajar</span>
-                            </span>
+                            </div>
                         </div>
-                        <div class="rounded-xl py-2.5 px-2 bg-teal-50/80 border border-teal-200/80">
-                            <span class="block text-base">✏️</span>
-                            <span class="block text-xs font-extrabold text-teal-800 mt-0.5">
+                        <div class="rounded-2xl bg-teal-50/80 border border-teal-200/70 py-3 px-2">
+                            <div class="text-base mb-1">✏️</div>
+                            <div class="text-xs font-extrabold text-teal-900">
                                 <span class="lang-en">Practice</span>
                                 <span class="lang-bm hidden">Latihan</span>
-                            </span>
+                            </div>
                         </div>
-                        <div class="rounded-xl py-2.5 px-2 bg-amber-50/85 border border-amber-200/80">
-                            <span class="block text-base">🏆</span>
-                            <span class="block text-xs font-extrabold text-amber-900 mt-0.5">
+                        <div class="rounded-2xl bg-amber-50/80 border border-amber-200/70 py-3 px-2">
+                            <div class="text-base mb-1">🏆</div>
+                            <div class="text-xs font-extrabold text-amber-900">
                                 <span class="lang-en">Achieve</span>
-                                <span class="lang-bm hidden">Pencapaian</span>
-                            </span>
+                                <span class="lang-bm hidden">Capai</span>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                {{-- Explore Form 4 Mathematics --}}
-                <div class="bg-white/95 rounded-2xl p-3.5 border border-amber-200/80 shadow-sm">
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
-                        <span class="lang-en">Explore Form 4 Mathematics</span>
-                        <span class="lang-bm hidden">Terokai Matematik Tingkatan 4</span>
-                    </p>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="rounded-xl py-2.5 px-2 bg-rose-50/75 border border-rose-200/80">
-                            <span class="block text-xs font-black text-rose-500">{f}</span>
-                            <span class="block text-xs font-extrabold text-slate-800 mt-0.5">
+                <section class="bg-white/95 rounded-3xl p-5 border border-amber-200/90 shadow-sm space-y-3">
+                    <h2 class="text-[11px] font-extrabold tracking-wider uppercase text-slate-500">
+                        <span class="lang-en">EXPLORE FORM 4 MATHEMATICS</span>
+                        <span class="lang-bm hidden">TEROKAI MATEMATIK TINGKATAN 4</span>
+                    </h2>
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="rounded-2xl bg-rose-50/80 border border-rose-200/70 py-3 px-2">
+                            <div class="text-[11px] font-extrabold text-rose-500 mb-1">(f)</div>
+                            <div class="text-xs font-extrabold text-slate-800">
                                 <span class="lang-en">Functions</span>
                                 <span class="lang-bm hidden">Fungsi</span>
-                            </span>
+                            </div>
                         </div>
-                        <div class="rounded-xl py-2.5 px-2 bg-sky-50/80 border border-sky-200/80">
-                            <span class="block text-sm">📈</span>
-                            <span class="block text-xs font-extrabold text-slate-800 mt-0.5">
+                        <div class="rounded-2xl bg-indigo-50/80 border border-indigo-200/70 py-3 px-2">
+                            <div class="text-[11px] font-extrabold text-indigo-500 mb-1">📈</div>
+                            <div class="text-xs font-extrabold text-slate-800">
                                 <span class="lang-en">Graphs</span>
                                 <span class="lang-bm hidden">Graf</span>
-                            </span>
+                            </div>
                         </div>
-                        <div class="rounded-xl py-2.5 px-2 bg-emerald-50/80 border border-emerald-200/80">
-                            <span class="block text-sm">🔺</span>
-                            <span class="block text-xs font-extrabold text-slate-800 mt-0.5">
+                        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200/70 py-3 px-2">
+                            <div class="text-[11px] font-extrabold text-emerald-600 mb-1">▲</div>
+                            <div class="text-xs font-extrabold text-slate-800">
                                 <span class="lang-en">Sets</span>
                                 <span class="lang-bm hidden">Set</span>
-                            </span>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
             </div>
+        </div>
 
-        </main>
-
-        {{-- Compact Bottom Bar --}}
-        <footer class="rounded-2xl px-4 py-2.5 text-center bg-gradient-to-r from-amber-50/90 via-[#fff9eb] to-teal-50/75 border border-amber-200/90 shadow-sm shrink-0 flex flex-col sm:flex-row items-center justify-between gap-1">
-            <span class="text-xs sm:text-sm font-extrabold text-amber-950">
+        {{-- Bottom Banner --}}
+        <footer class="bg-[#fffdf4] rounded-2xl px-5 py-3.5 border border-amber-200/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-amber-950">
                 <span class="lang-en">Your Maths Journey Starts Here!</span>
                 <span class="lang-bm hidden">Perjalanan Matematik Anda Bermula Di Sini!</span>
             </span>
-            <span class="text-[11px] font-bold text-slate-600">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100/80 text-amber-900 border border-amber-200/80">
                 <span class="lang-en">Learn • Practice • Excel</span>
                 <span class="lang-bm hidden">Belajar • Latihan • Cemerlang</span>
             </span>
@@ -291,72 +295,91 @@
     </div>
 
     <script>
-        document.querySelectorAll('.challenge-opt').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const isCorrect = btn.dataset.correct === 'true';
-                const feedback = document.getElementById('challenge-feedback');
+        (function () {
+            const STORAGE_KEY = 'mathmaster_lang';
 
-                document.querySelectorAll('.challenge-opt').forEach((item) => {
-                    item.classList.remove('bg-teal-50', 'border-teal-400', 'text-teal-900', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
-                    item.classList.add('bg-[#fffdf7]', 'border-slate-200/90', 'text-slate-700');
+            function applyMathMasterLang(lang) {
+                const activeLang = lang === 'bm' ? 'bm' : 'en';
+
+                document.querySelectorAll('.lang-en').forEach((el) => {
+                    el.classList.toggle('hidden', activeLang !== 'en');
                 });
 
-                btn.classList.remove('bg-[#fffdf7]', 'border-slate-200/90', 'text-slate-700');
-                if (isCorrect) {
-                    btn.classList.add('bg-teal-50', 'border-teal-400', 'text-teal-900');
-                    feedback.textContent = '✅ Correct! 2(4) + 4 = 12, so x = 4.';
-                    feedback.className = 'mt-2 text-xs font-bold text-teal-700';
-                } else {
-                    btn.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
-                    feedback.textContent = '💡 Not quite! Subtract 4 first (2x = 8), then divide by 2.';
-                    feedback.className = 'mt-2 text-xs font-bold text-rose-600';
-                }
-            });
-        });
-    </script>
+                document.querySelectorAll('.lang-bm').forEach((el) => {
+                    el.classList.toggle('hidden', activeLang !== 'bm');
+                });
 
-    <script>
-    (function () {
-        const STORAGE_KEY = 'mathmaster_lang';
+                document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+                    const isSelected = btn.dataset.langBtn === activeLang;
+                    btn.classList.toggle('bg-teal-600', isSelected);
+                    btn.classList.toggle('text-white', isSelected);
+                    btn.classList.toggle('text-slate-600', !isSelected);
+                    btn.classList.toggle('hover:text-slate-900', !isSelected);
+                });
 
-        function applyMathMasterLang(lang) {
-            const activeLang = lang === 'bm' ? 'bm' : 'en';
-
-            document.querySelectorAll('.lang-en').forEach((el) => {
-                el.classList.toggle('hidden', activeLang !== 'en');
-            });
-
-            document.querySelectorAll('.lang-bm').forEach((el) => {
-                el.classList.toggle('hidden', activeLang !== 'bm');
-            });
+                try {
+                    localStorage.setItem(STORAGE_KEY, activeLang);
+                } catch (e) {}
+            }
 
             document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
-                const isSelected = btn.dataset.langBtn === activeLang;
-                btn.classList.toggle('bg-teal-600', isSelected);
-                btn.classList.toggle('text-white', isSelected);
-                btn.classList.toggle('text-slate-600', !isSelected);
-                btn.classList.toggle('hover:text-slate-900', !isSelected);
+                btn.addEventListener('click', () => {
+                    applyMathMasterLang(btn.dataset.langBtn);
+                });
             });
 
+            let savedLang = 'en';
             try {
-                localStorage.setItem(STORAGE_KEY, activeLang);
+                savedLang = localStorage.getItem(STORAGE_KEY) || 'en';
             } catch (e) {}
-        }
 
-        document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                applyMathMasterLang(btn.dataset.langBtn);
-            });
-        });
+            applyMathMasterLang(savedLang);
 
-        let savedLang = 'en';
-        try {
-            savedLang = localStorage.getItem(STORAGE_KEY) || 'en';
-        } catch (e) {}
+            const challengeGrid = document.getElementById('quick-challenge-options');
+            const feedbackBox = document.getElementById('quick-challenge-feedback');
 
-        applyMathMasterLang(savedLang);
-    })();
-</script>
+            if (challengeGrid && feedbackBox) {
+                const correctAns = challengeGrid.dataset.correct;
+                const optButtons = challengeGrid.querySelectorAll('.challenge-opt-btn');
+                const feedbackEn = feedbackBox.querySelector('.feedback-en');
+                const feedbackBm = feedbackBox.querySelector('.feedback-bm');
 
+                optButtons.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const chosen = btn.dataset.option;
+                        const isCorrect = chosen === correctAns;
+
+                        optButtons.forEach((b) => {
+                            b.classList.remove(
+                                'bg-teal-50', 'border-teal-400', 'text-teal-900',
+                                'bg-rose-50', 'border-rose-400', 'text-rose-900',
+                                'bg-[#fffdf7]', 'border-amber-200/80', 'text-slate-800'
+                            );
+                            if (b.dataset.option === correctAns) {
+                                b.classList.add('bg-teal-50', 'border-teal-400', 'text-teal-900');
+                            } else if (b.dataset.option === chosen) {
+                                b.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                            } else {
+                                b.classList.add('bg-[#fffdf7]', 'border-amber-200/80', 'text-slate-800');
+                            }
+                        });
+
+                        feedbackBox.classList.remove('hidden', 'bg-teal-50', 'border-teal-200', 'text-teal-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+
+                        if (isCorrect) {
+                            feedbackBox.classList.add('bg-teal-50', 'border-teal-200', 'text-teal-800');
+                            feedbackEn.textContent = 'Correct! 2x = 12 − 4 = 8, so x = 4.';
+                            feedbackBm.textContent = 'Betul! 2x = 12 − 4 = 8, maka x = 4.';
+                        } else {
+                            feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                            feedbackEn.textContent = 'Not quite — 2x + 4 = 12 gives 2x = 8, so the answer is B (4).';
+                            feedbackBm.textContent = 'Kurang tepat — 2x + 4 = 12 memberi 2x = 8, jadi jawapannya B (4).';
+                        }
+                    });
+                });
+            }
+
+        })();
+    </script>
 </body>
 </html>
