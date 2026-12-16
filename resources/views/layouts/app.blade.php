@@ -56,15 +56,16 @@
             <div class="min-w-0">
                 {{-- Brand --}}
                 <div class="flex items-center gap-3 px-1 sm:px-2 mb-4 lg:mb-8">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amber-300 via-teal-300 to-rose-300 flex items-center justify-center text-base sm:text-lg font-extrabold text-slate-900 shadow-sm shrink-0">
-                        ∑
-                    </div>
-                    <div class="min-w-0">
-                        <p class="font-extrabold text-sm sm:text-base tracking-tight text-slate-800 truncate">MathMaster</p>
-                        <p class="text-[11px] text-slate-400 font-medium truncate">
-                            <span class="lang-en">Form 4 Portal</span>
-                            <span class="lang-bm hidden">Portal Tingkatan 4</span>
-                        </p>
+                    <div class="flex items-center gap-2.5">
+                        <img src="{{ asset('images/mathy.png') }}" alt="MathMaster Mascot"
+                            class="h-11 w-11 object-contain shrink-0">
+                        <div class="leading-tight">
+                            <div class="text-base font-extrabold tracking-tight text-slate-900">MathMaster</div>
+                            <div class="text-xs font-semibold text-slate-500">
+                                <span class="lang-en">Form 4 Portal</span>
+                                <span class="lang-bm hidden">Portal Tingkatan 4</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
