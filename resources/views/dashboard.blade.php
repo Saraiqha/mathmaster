@@ -274,27 +274,49 @@
                     </div>
                 </div>
             @endif
-
-            {{-- Mini Calendar Card --}}
             @php
-                $now = \Carbon\Carbon::now();
-                $startOfMonth = $now->copy()->startOfMonth();
-                $daysInMonth = $now->daysInMonth;
-                $startWeekday = $startOfMonth->dayOfWeekIso; // 1 = Mon .. 7 = Sun
+            $tz = config('app.timezone', 'Asia/Kuala_Lumpur');
+            $now = \Carbon\Carbon::now($tz);
+            $startOfMonth = $now->copy()->startOfMonth();
+            $daysInMonth = $now->daysInMonth;
+            $startWeekday = $startOfMonth->dayOfWeekIso; // 1 = Mon .. 7 = Sun
 
-                $monthsBm = [
-                    1 => 'Januari', 2 => 'Februari', 3 => 'Mac', 4 => 'April',
-                    5 => 'Mei', 6 => 'Jun', 7 => 'Julai', 8 => 'Ogos',
-                    9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Disember',
-                ];
-                $monthsShortBm = [
-                    1 => 'Jan', 2 => 'Feb', 3 => 'Mac', 4 => 'Apr',
-                    5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Ogos',
-                    9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Dis',
-                ];
-                $monthNameBm = $monthsBm[$now->month] . ' ' . $now->year;
-                $dayMonthBm = $now->day . ' ' . $monthsShortBm[$now->month];
-            @endphp
+            $sessionsByDateData = $recentSessions
+                ->filter(fn($s) => !empty($s->created_at))
+                ->groupBy(fn($s) => \Carbon\Carbon::parse($s->created_at)->timezone($tz)->format('Y-m-d'))
+                ->map(function ($group) {
+                    return [
+                        'count' => $group->count(),
+                        'avg_score' => round($group->avg('score')),
+                        'activities' => $group->map(function ($s) {
+                            return [
+                                'topic_en' => optional($s->topic)->name ?? 'Practice Session',
+                                'topic_bm' => optional($s->topic)->name_bm ?? 'Sesi Latihan',
+                                'difficulty' => $s->difficulty ?? '-',
+                                'score' => $s->score ?? 0,
+                            ];
+                        })->values(),
+                    ];
+                })
+                ->toArray();
+
+            $practicedDates = array_keys($sessionsByDateData);
+
+            $monthsBm = [
+                1 => 'Januari', 2 => 'Februari', 3 => 'Mac', 4 => 'April',
+                5 => 'Mei', 6 => 'Jun', 7 => 'Julai', 8 => 'Ogos',
+                9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Disember',
+            ];
+            $monthsShortBm = [
+                1 => 'Jan', 2 => 'Feb', 3 => 'Mac', 4 => 'Apr',
+                5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Ogos',
+                9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Dis',
+            ];
+            $monthNameBm = $monthsBm[$now->month] . ' ' . $now->year;
+            $dayMonthBm = $now->day . ' ' . $monthsShortBm[$now->month];
+        @endphp
+
+
             <div class="bento-pop rounded-3xl p-5 transition hover:-translate-y-0.5">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm font-bold text-slate-800">
@@ -339,30 +361,58 @@
                 </div>
 
                 <div class="grid grid-cols-7 gap-1 text-center text-xs">
-                    @for($i = 1; $i < $startWeekday; $i++)
-                        <div class="py-1.5"></div>
-                    @endfor
+    @for($i = 1; $i < $startWeekday; $i++)
+        <div class="py-1.5"></div>
+    @endfor
 
-                    @for($day = 1; $day <= $daysInMonth; $day++)
-                        @php
-                            $dateStr = $now->copy()->day($day)->format('Y-m-d');
-                            $isToday = ($day === $now->day);
-                        @endphp
-                        <button type="button"
-                                onclick="selectCalendarDate('{{ $dateStr }}')"
-                                data-cal-date="{{ $dateStr }}"
-                                class="cal-day py-1.5 rounded-xl font-semibold transition cursor-pointer {{ $isToday ? 'bg-amber-300 text-slate-900 font-extrabold shadow-xs' : 'text-slate-600 hover:bg-amber-100/60' }}">
-                            {{ $day }}
-                        </button>
-                    @endfor
-                </div>
+    @for($day = 1; $day <= $daysInMonth; $day++)
+        @php
+            $dateStr = $now->copy()->day($day)->format('Y-m-d');
+            $isToday = ($day === $now->day);
+            $hasPractice = in_array($dateStr, $practicedDates);
+        @endphp
+        <button type="button"
+                onclick="selectCalendarDate('{{ $dateStr }}')"
+                data-cal-date="{{ $dateStr }}"
+                class="cal-day relative flex flex-col items-center justify-center py-1.5 rounded-xl font-semibold transition cursor-pointer
+                    {{ $isToday
+                        ? 'bg-amber-300 text-slate-900 font-extrabold shadow-xs'
+                        : ($hasPractice
+                            ? 'bg-teal-50/90 text-teal-800 border border-teal-200/70 hover:bg-teal-100/70'
+                            : 'text-slate-600 hover:bg-amber-100/60') }}">
+            <span>{{ $day }}</span>
 
-                {{-- Tambah kotak ringkasan tarikh di sini --}}
-                <div id="calendar-day-detail" class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 hidden">
-                    <p class="font-bold text-slate-800" id="cal-detail-title"></p>
-                    <p class="text-[11px] text-slate-500 mt-1" id="cal-detail-summary"></p>
-                </div>
-            </div>
+            {{-- Dot penanda hari ada latihan --}}
+            @if($hasPractice)
+                <span class="w-1.5 h-1.5 rounded-full mt-0.5 {{ $isToday ? 'bg-slate-900' : 'bg-teal-500' }}"></span>
+            @else
+                <span class="w-1.5 h-1.5 mt-0.5 opacity-0"></span>
+            @endif
+        </button>
+        @endfor
+    </div>
+
+        {{-- Petunjuk kecil (Legend) bawah kalendar --}}
+        <div class="flex items-center justify-end gap-3 mt-3 text-[10px] text-slate-400">
+            <span class="flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+                <span class="lang-en">Practiced</span>
+                <span class="lang-bm hidden">Ada Latihan</span>
+            </span>
+            <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-xs bg-amber-300 inline-block"></span>
+                <span class="lang-en">Today</span>
+                <span class="lang-bm hidden">Hari Ini</span>
+            </span>
+        </div>
+
+        {{-- Kotak paparan aktiviti mengikut tarikh yang ditekan --}}
+        <div id="calendar-day-detail" class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 hidden">
+            <p class="font-bold text-slate-800" id="cal-detail-title"></p>
+            <div class="text-[11px] text-slate-500 mt-1" id="cal-detail-summary"></div>
+        </div>
+
+
 
             {{-- Focus Banner & Quick Actions --}}
             @if($weakTopic)
@@ -488,15 +538,18 @@
             }
         });
 
-        const sessionsByDate = @json(
-            $recentSessions->groupBy(fn($s) => \Carbon\Carbon::parse($s->created_at)->format('Y-m-d'))
-                ->map(fn($group) => [
-                    'count' => $group->count(),
-                    'avg_score' => round($group->avg('score')),
-                ])
-        );
-
+        const sessionsByDate = @json($sessionsByDateData);
         let selectedCalDate = null;
+
+        function formatDifficultyLabel(diff, lang) {
+            const key = String(diff || '').toLowerCase();
+            const map = {
+                easy: lang === 'bm' ? 'Mudah' : 'Easy',
+                medium: lang === 'bm' ? 'Sederhana' : 'Medium',
+                hard: lang === 'bm' ? 'Sukar' : 'Hard',
+            };
+            return map[key] || diff || '-';
+        }
 
         function renderCalendarDetail(dateStr) {
             const lang = localStorage.getItem('mathmaster_lang') || 'en';
@@ -504,20 +557,38 @@
             const titleEl = document.getElementById('cal-detail-title');
             const summaryEl = document.getElementById('cal-detail-summary');
 
-            if (!dateStr || !detailBox) return;
+            if (!dateStr || !detailBox || !titleEl || !summaryEl) return;
 
             detailBox.classList.remove('hidden');
             titleEl.textContent = dateStr;
 
             const info = sessionsByDate[dateStr];
-            if (info) {
-                summaryEl.textContent = lang === 'bm'
-                    ? `${info.count} sesi selesai • Purata skor: ${info.avg_score}%`
-                    : `${info.count} session(s) completed • Avg score: ${info.avg_score}%`;
+            if (info && Array.isArray(info.activities) && info.activities.length > 0) {
+                const headerText = lang === 'bm'
+                    ? `${info.count} aktiviti selesai • Purata skor: ${info.avg_score}%`
+                    : `${info.count} activity/activities completed • Avg score: ${info.avg_score}%`;
+
+                const itemsHtml = info.activities.map(act => {
+                    const topicName = lang === 'bm' ? act.topic_bm : act.topic_en;
+                    const diffLabel = formatDifficultyLabel(act.difficulty, lang);
+                    return `
+                        <li class="flex items-center justify-between gap-2 py-1 px-2 rounded-lg bg-slate-50 text-[11px]">
+                            <span class="font-semibold text-slate-700 truncate">${topicName} <span class="text-slate-400 font-normal">(${diffLabel})</span></span>
+                            <span class="font-bold text-teal-700 shrink-0">${act.score}%</span>
+                        </li>
+                    `;
+                }).join('');
+
+                summaryEl.innerHTML = `
+                    <span class="block text-[11px] text-slate-500 mb-1.5">${headerText}</span>
+                    <ul class="space-y-1">${itemsHtml}</ul>
+                `;
             } else {
-                summaryEl.textContent = lang === 'bm'
-                    ? 'Tiada sesi latihan direkodkan pada tarikh ini.'
-                    : 'No practice sessions recorded on this date.';
+                summaryEl.innerHTML = `<span class="text-[11px] text-slate-500">${
+                    lang === 'bm'
+                        ? 'Tiada aktiviti latihan direkodkan pada tarikh ini.'
+                        : 'No practice activities recorded on this date.'
+                }</span>`;
             }
         }
 
@@ -538,3 +609,4 @@
     </script>
 
 </x-app-layout>
+

@@ -15,7 +15,7 @@
     <div class="p-6 max-w-3xl mx-auto">
 
         {{-- Score Card --}}
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 mb-5 text-center">
+        <div class="bento-pop rounded-3xl p-6 sm:p-8 mb-5 text-center bg-gradient-to-b from-rose-50/45 via-white to-amber-50/25 border border-rose-200/80 shadow-sm transition hover:-translate-y-0.5">
 
             {{-- Score Circle --}}
             <div class="w-28 h-28 rounded-full mx-auto mb-4 flex items-center justify-center border-4
@@ -49,8 +49,8 @@
                     <span class="lang-en">👍 Good job! Keep practising to improve further.</span>
                     <span class="lang-bm hidden">👍 Bagus! Teruskan berlatih untuk meningkatkan lagi.</span>
                 @else
-                    <span class="lang-en">💪 Keep going! Review the Quick Revision and try again.</span>
-                    <span class="lang-bm hidden">💪 Teruskan! Semak Ulang Kaji Pantas dan cuba lagi.</span>
+                    <span class="lang-en">💪 Keep going! Review the Notes and try again.</span>
+                    <span class="lang-bm hidden">💪 Teruskan! Semak Ulang Nota dan cuba lagi.</span>
                 @endif
             </p>
         </div>
@@ -80,8 +80,8 @@
         @endif
 
         {{-- Stats Row --}}
-        <div class="grid grid-cols-3 gap-4 mb-5">
-            <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-5">
+            <div class="bento-pop rounded-2xl p-4 text-center bg-gradient-to-b from-sky-50/70 to-white border border-sky-200/90 shadow-sm transition hover:-translate-y-0.5">
                 <p class="text-xs text-slate-400 mb-1">
                     <span class="lang-en">Topic</span>
                     <span class="lang-bm hidden">Topik</span>
@@ -89,7 +89,7 @@
                 <p class="text-xs font-bold text-slate-700 lang-en leading-tight">{{ $session->topic->name }}</p>
                 <p class="text-xs font-bold text-slate-700 lang-bm hidden leading-tight">{{ $session->topic->name_bm }}</p>
             </div>
-            <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center shadow-sm">
+            <div class="bento-pop rounded-2xl p-4 text-center bg-gradient-to-b from-teal-50/70 to-white border border-teal-200/90 shadow-sm transition hover:-translate-y-0.5">
                 <p class="text-xs text-slate-400 mb-1">
                     <span class="lang-en">Difficulty</span>
                     <span class="lang-bm hidden">Kesukaran</span>
@@ -108,7 +108,7 @@
                     </span>
                 </p>
             </div>
-            <div class="bg-white border border-slate-100 rounded-2xl p-4 text-center shadow-sm">
+            <div class="bento-pop rounded-2xl p-4 text-center bg-gradient-to-b from-violet-50/70 to-white border border-violet-200/90 shadow-sm transition hover:-translate-y-0.5">
                 <p class="text-xs text-slate-400 mb-1">
                     <span class="lang-en">Points Earned</span>
                     <span class="lang-bm hidden">Mata Diperoleh</span>
@@ -118,7 +118,7 @@
         </div>
 
         @if(!empty($newBadges))
-        <div class="bg-violet-50 border border-violet-100 rounded-2xl p-5 mb-5 shadow-sm">
+        <div class="bento-pop rounded-2xl p-5 mb-5 bg-gradient-to-b from-violet-50/70 to-white border border-violet-200/90 shadow-sm transition hover:-translate-y-0.5">
             <p class="text-sm font-bold text-violet-700 mb-3">
                 <span class="lang-en">🏅 New badge earned!</span>
                 <span class="lang-bm hidden">🏅 Lencana baru diperoleh!</span>
@@ -137,56 +137,66 @@
         </div>
         @endif
 
-        {{-- Recommendation --}}
-        @if($score < 60)
-        <div class="bg-white border border-slate-100 rounded-2xl p-5 mb-5 shadow-sm">
-            <div class="flex items-start gap-3">
-                <div class="w-10 h-10 bg-sky-50 rounded-xl flex items-center justify-center text-lg flex-shrink-0">📖</div>
-                <div>
-                    <p class="text-sm font-bold text-slate-700 mb-1">
-                        <span class="lang-en">Recommendation</span>
-                        <span class="lang-bm hidden">Cadangan</span>
-                    </p>
-                    <p class="text-xs text-slate-500 leading-relaxed mb-2">
-                        <span class="lang-en">Your score is below 60%. We recommend reviewing the Quick Revision for <strong>{{ $session->topic->name }}</strong> before trying again.</span>
-                        <span class="lang-bm hidden">Skor anda di bawah 60%. Kami mengesyorkan anda menyemak Ulang Kaji Pantas untuk <strong>{{ $session->topic->name_bm }}</strong> sebelum cuba lagi.</span>
-                    </p>
-                   <a href="{{ route('topics.notes', $topic->id) }}"
-                    class="inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:text-teal-800 transition">
-                        <span class="lang-en">Go to Notes →</span>
-                        <span class="lang-bm hidden">Pergi ke Nota →</span>
-                    </a>
+        @php
+            $resolvedTopic = $topic ?? ($session->topic ?? null);
+            $topicId = data_get($resolvedTopic, 'id');
+            $topicNameEn = data_get($resolvedTopic, 'name') ?? (data_get($resolvedTopic, 'title') ?? 'this topic');
+            $topicNameBm = data_get($resolvedTopic, 'name_bm') ?? $topicNameEn;
+            $currentScore = (float) ($score ?? (data_get($session ?? null, 'score') ?? 0));
+        @endphp
 
+        {{-- Recommendation --}}
+        @if($currentScore < 60 && $resolvedTopic)
+            <div class="rounded-3xl p-5 sm:p-6 mb-5 bg-white border border-sky-200/90 shadow-sm ring-1 ring-slate-900/[0.03] transition hover:-translate-y-0.5">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-100/90 border border-sky-200 flex items-center justify-center text-lg shrink-0">
+                        📖
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-slate-800 mb-1">
+                            <span class="lang-en">Recommendation</span>
+                            <span class="lang-bm hidden">Cadangan</span>
+                        </p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2.5">
+                            <span class="lang-en">Your score is below 60%. We recommend reviewing the Notes for <strong class="text-slate-800">{{ $topicNameEn }}</strong> before trying again.</span>
+                            <span class="lang-bm hidden">Skor anda di bawah 60%. Kami mengesyorkan anda menyemak ulang Nota untuk <strong class="text-slate-800">{{ $topicNameBm }}</strong> sebelum cuba lagi.</span>
+                        </p>
+                        @if($topicId && \Illuminate\Support\Facades\Route::has('topics.notes'))
+                            <a href="{{ route('topics.notes', $topicId) }}"
+                                class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-800 hover:underline transition">
+                                <span class="lang-en">Go to Notes →</span>
+                                <span class="lang-bm hidden">Pergi ke Nota →</span>
+                            </a>
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
         @endif
 
         {{-- Action Buttons --}}
-        <div class="grid grid-cols-3 gap-3">
-            <a href="{{ route('practice.difficulty', $session->topic->id) }}"
-                class="text-center py-3 text-sm font-semibold bg-teal-500 text-white rounded-xl hover:bg-teal-600 transition shadow-sm">
-                <span class="lang-en">Practice Again</span>
-                <span class="lang-bm hidden">Latihan Semula</span>
-            </a>
-            <a href="{{ route('topics.index') }}"
-                class="text-center py-3 text-sm font-medium bg-white text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 transition shadow-sm">
-                <span class="lang-en">Back to Topics</span>
-                <span class="lang-bm hidden">Kembali ke Topik</span>
-            </a>
-            <a href="{{ route('dashboard') }}"
-                class="text-center py-3 text-sm font-medium bg-white text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 transition shadow-sm">
-                <span class="lang-en">Dashboard</span>
-                <span class="lang-bm hidden">Papan Pemuka</span>
-            </a>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            @if($topicId && \Illuminate\Support\Facades\Route::has('practice.difficulty'))
+                <a href="{{ route('practice.difficulty', $topicId) }}"
+                    class="flex-1 text-center py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white border border-teal-700/20 shadow-sm transition">
+                    <span class="lang-en">Try Again</span>
+                    <span class="lang-bm hidden">Cuba Lagi</span>
+                </a>
+            @endif
+
+            @if(\Illuminate\Support\Facades\Route::has('mistakes.index'))
+                <a href="{{ route('mistakes.index') }}"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-rose-100/80 hover:bg-rose-100 text-rose-700 border border-rose-300/80 shadow-sm transition">
+                    <span>✕</span>
+                    <span>
+                        <span class="lang-en">Review Missed Questions</span>
+                        <span class="lang-bm hidden">Semak Soalan Salah</span>
+                    </span>
+                </a>
+            @endif
         </div>
 
-        <a href="{{ route('mistakes.index') }}"
-            class="mt-3 w-full inline-flex items-center justify-center gap-2 py-3 text-sm font-semibold bg-rose-50 text-rose-600 border border-rose-100 rounded-xl hover:bg-rose-100 transition">
-            <span>❌</span>
-            <span class="lang-en">Review Missed Questions</span>
-            <span class="lang-bm hidden">Semak Soalan Salah</span>
-        </a>
+
+
 
     </div>
 </x-app-layout>
